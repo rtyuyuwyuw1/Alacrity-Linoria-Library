@@ -3255,6 +3255,7 @@ function Library:CreateWindow(...)
     if type(Config.Title) ~= 'string' then Config.Title = 'No title' end
     if type(Config.TabPadding) ~= 'number' then Config.TabPadding = 0 end
     if type(Config.MenuFadeTime) ~= 'number' then Config.MenuFadeTime = 0.2 end
+if Config.Subtitle ~= nil and type(Config.Subtitle) ~= 'string' then Config.Subtitle = nil end
 
     if typeof(Config.Size) ~= 'UDim2' then Config.Size = UDim2.fromOffset(550, 600) end
     if typeof(Config.Position) ~= 'UDim2' then Config.Position = UDim2.fromOffset(175, 50) end
@@ -3320,18 +3321,23 @@ function Library:CreateWindow(...)
         Parent = Inner;
     });
     local MapNameLabel = Library:CreateLabel({
-        AnchorPoint = Vector2.new(1, 0),
-        Position = UDim2.new(1, -7, 0, 0),
-        Size = UDim2.new(0, 0, 0, 25),
-        Text = 'Loading...',
-        TextColor3 = Library.AccentColor,
-        TextXAlignment = Enum.TextXAlignment.Right,
-        ZIndex = 1,
-        Parent = Inner;
-    });
-    Library:AddToRegistry(MapNameLabel, {
-        TextColor3 = 'AccentColor';
-    });
+    AnchorPoint = Vector2.new(1, 0),
+    Position = UDim2.new(1, -7, 0, 0),
+    Size = UDim2.new(0, 0, 0, 25),
+    Text = '',
+    TextColor3 = Library.AccentColor,
+    TextXAlignment = Enum.TextXAlignment.Right,
+    ZIndex = 1,
+    Parent = Inner;
+});
+Library:AddToRegistry(MapNameLabel, {
+    TextColor3 = 'AccentColor';
+});
+
+if Config.Subtitle ~= nil then
+    MapNameLabel.Text = Config.Subtitle
+else
+    MapNameLabel.Text = 'Loading...'
     task.spawn(function()
         local success, info = pcall(function()
             return game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
@@ -3342,6 +3348,7 @@ function Library:CreateWindow(...)
             MapNameLabel.Text = game.Name or "Unknown Map"
         end
     end)
+end
 
 
     local TabBarOuter = Library:Create('Frame', {
